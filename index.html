@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="胡湘的个人简介与人生语录">
+  <title>个人简介</title>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --page-bg: #eaf2f7;
+      --surface: #ffffff;
+      --header-bg: #dfeef6;
+      --soft-bg: #f3f8fb;
+      --border-color: #d4e3ec;
+      --text-color: #243b53;
+      --secondary-text: #627d98;
+      --accent-color: #6f9db8;
+      --accent-strong: #35627f;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      padding: clamp(32px, 6vw, 72px) 20px;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(
+          circle at top left,
+          rgba(111, 157, 184, 0.16),
+          transparent 38%
+        ),
+        var(--page-bg);
+      color: var(--text-color);
+      font-family:
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        "PingFang SC",
+        "Hiragino Sans GB",
+        "Microsoft YaHei",
+        "Noto Sans CJK SC",
+        sans-serif;
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .profile-card {
+      width: min(100%, 720px);
+      overflow: hidden;
+      border: 1px solid rgba(111, 157, 184, 0.22);
+      border-radius: 24px;
+      background: var(--surface);
+      box-shadow:
+        0 20px 50px rgba(36, 59, 83, 0.10),
+        0 3px 12px rgba(36, 59, 83, 0.05);
+    }
+
+    .profile-header {
+      padding: clamp(32px, 6vw, 52px) 24px;
+      background: linear-gradient(
+        145deg,
+        var(--header-bg),
+        #edf6fa
+      );
+      text-align: left;
+    }
+
+    .avatar {
+      display: block;
+      width: 120px;
+      height: 120px;
+      margin: 0 auto;
+      object-fit: cover;
+      border: 4px solid rgba(255, 255, 255, 0.92);
+      border-radius: 50%;
+      background: var(--soft-bg);
+      box-shadow:
+        0 8px 24px rgba(53, 98, 127, 0.18);
+    }
+
+    .profile-content {
+      padding: clamp(28px, 5vw, 44px);
+    }
+
+    .quotes {
+      display: grid;
+      gap: 14px;
+      margin: 0;
+    }
+
+    .quotes p {
+      position: relative;
+      margin: 0;
+      padding: 14px 18px 14px 20px;
+      border-left: 3px solid var(--accent-color);
+      border-radius: 0 10px 10px 0;
+      background: var(--soft-bg);
+      color: var(--text-color);
+      font-size: clamp(1rem, 0.5vw + 0.875rem, 1.125rem);
+      line-height: 1.8;
+      letter-spacing: 0.02em;
+      overflow-wrap: anywhere;
+    }
+
+    .profile-footer {
+      padding: 26px 24px 30px;
+      border-top: 1px solid var(--border-color);
+      background: #f7fafc;
+      text-align:left;
+    }
+
+    .profile-footer h2 {
+      margin: 0 0 14px;
+      color: var(--secondary-text);
+      font-size: 1.125rem;
+      font-weight: 600;
+      line-height: 1.5;
+      letter-spacing: 0.08em;
+    }
+
+    .study-link {
+      display: inline-block;
+      padding: 7px 20px;
+      border: 1px solid var(--accent-color);
+      border-radius: 999px;
+      color: var(--accent-strong);
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      line-height: 1.6;
+      text-decoration: none;
+      transition:
+        color 0.2s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+    }
+
+    .study-link:hover {
+      border-color: var(--accent-strong);
+      background: var(--accent-strong);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .study-link:focus-visible {
+      outline: 3px solid rgba(111, 157, 184, 0.35);
+      outline-offset: 3px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    @media (max-width: 480px) {
+      body {
+        padding: 18px 12px;
+      }
+
+      .profile-card {
+        border-radius: 18px;
+      }
+
+      .profile-header {
+        padding: 30px 20px;
+      }
+
+      .avatar {
+        width: 104px;
+        height: 104px;
+      }
+
+      .profile-content {
+        padding: 24px 18px;
+      }
+
+      .quotes {
+        gap: 12px;
+      }
+
+      .quotes p {
+        padding: 12px 14px 12px 16px;
+        font-size: 1rem;
+        line-height: 1.75;
+      }
+
+      .profile-footer {
+        padding: 24px 18px 28px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .study-link {
+        transition: none;
+      }
+
+      .study-link:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="profile-card">
+    <header class="profile-header">
+      <h1 class="sr-only">个人简介</h1>
+
+      <img
+        class="avatar"
+        src="https://i.imgs.ovh/2026/11/29/b144a9caf4fa4650151223c7d2269f72.jpg"
+        alt="胡湘的个人头像"
+        width="120"
+        height="120"
+      >
+      <h2 class="avatar-title">胡湘的个人简介</h2>
+ <section class="resume-section" aria-labelledby="resume-title">
+      <h2 class="resume-title" id="resume-title">个人简历</h2>
+
+      <div class="resume-item">
+        <h3>基本信息</h3>
+        <p><strong>姓名：</strong>胡湘</p>
+        <p><strong>籍贯：</strong>山西阳泉</p>
+        <p><strong>个人介绍：</strong>本人性格开朗，热爱代码的学习</p>
+      </div>
+
+      <div class="resume-item">
+        <h3>教育经历</h3>
+        <p><strong>学校名称：</strong>新疆农业大学</p>
+        <p><strong>专业：</strong>信息管理与信息系统（国际）</p>
+        <p><strong>就读时间：</strong>2025年—2029年</p>
+      </div>
+
+      <div class="resume-item">
+        <h3>个人技能</h3>
+        <ul>
+        <p>熟练使用 Office 办公软件</p>
+        <p>掌握 HTML 和 CSS 基础</p>
+        <p>具备良好的沟通与学习能力</p>
+        </ul>
+      </div>
+        </p>
+      </div>
+    </section>
+</header>   
+    </header>
+
+    <section class="profile-content" aria-labelledby="quotes-title">
+      <h2 class="sr-only" id="quotes-title">人生语录</h2>
+
+      <div class="quotes">
+          <h2 class="avatar-title">胡湘语录</h2>
+</header>
+        <p>人生如戏，飘渺人生何不拼搏一把</p>
+        <p>别让未来的你，失去你想要的东西</p>
+        <p>心如止水，稳步上前</p>
+        <p>人生如棋，落子无悔</p>
+      </div>
+    </section>
+
+    <footer class="profile-footer">
+      
+
+      <a
+        class="study-link"
+        href="https://search.bilibili.com/all"
+      >了解更多</a>
+    </footer>
+  </main>
+</body>
+</html>
